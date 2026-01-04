@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forest Fire Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+        .container {
+            width: 400px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Forest Fire Prediction</h2>
+
+    <!-- Main Input For Receiving Query to our ML -->
+<form action="{{ url_for('predict_data') }}" method="post">
+
+    <input type="text" name="Temperature" placeholder="Temperature" required="required" /><br>
+    <input type="text" name="RH" placeholder="RH" required="required" /><br>
+    <input type="text" name="Ws" placeholder="Ws" required="required" /><br>
+    <input type="text" name="Rain" placeholder="Rain" required="required" /><br>
+
+    <input type="text" name="FFMC" placeholder="FFMC" required="required" /><br>
+    <input type="text" name="DMC" placeholder="DMC" required="required" /><br>
+    <input type="text" name="DC" placeholder="DC" required="required" /><br>
+    <input type="text" name="ISI" placeholder="ISI" required="required" /><br>
+    <input type="text" name="BUI" placeholder="BUI" required="required" /><br>
+
+    <button type="submit">Predict</button>
+</form>
+
+    
+{% if result %}
+    <div class="result">
+        Prediction of FWI is: {{ result }}
+    </div>
+{% endif %}
+</div>
+
+</body>
+</html>
